@@ -19,7 +19,7 @@ Floor 1 and the Central Room run RIPv2. Floor 2 and Floor 3 run OSPF Area 0 on `
 ### ACL Verification
 `TE-PC1` (VLAN 10, `192.168.10.10`) cannot reach `UI-PC1` (VLAN 20, `192.168.20.10`) due to `VLAN-ISOLATION`, but can reach the shared file server (`192.168.30.11`).
 
-![ACL Ping Test](Images/acl-ping-test.png)
+![ACL Ping Test](Images/acl-ping.png)
 
 ### NAT & Port Forwarding
 Static port forwarding on `Shared-Router` maps `203.0.113.1:80` and `203.0.113.1:443` to `192.168.3.10`.
