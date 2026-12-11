@@ -122,23 +122,23 @@ logging host 192.168.0.15
 service timestamps log datetime msec
 ```
 
-## Verification Checklist, Limitations & Skills Demonstrated
+## Verifications, Limitations & Skills Demonstrated
 
-|  | Test | Result | Status |
-| :--- | :--- | :--- | :--- |
-| 1 | Dev PCs get addresses by DHCP | Dev-PC1 received `192.168.1.11`, gateway `192.168.1.1` | Done |
-| 2 | BA PCs get addresses by DHCP | BA-PC1 received `192.168.2.12`, gateway `192.168.2.1` | Done |
-| 3 | `nslookup staging.brightsoft.local` from Dev-PC1 | Resolves to `192.168.3.10` | Done |
-| 4 | TE-PC1 pings UI-PC1 | Blocked by `VLAN-ISOLATION` | Done |
-| 5 | TE-PC1 pings the file server (`192.168.30.11`) | Replies | Done |
-| 6 | BA-PC1 opens `http://192.168.3.10` | Times out (blocked by `STAGING-POLICY`) | Done |
-| 7 | Dev-PC1 opens `http://192.168.3.10` | Staging page loads | Done |
-| 8 | `show ip nat translations` | TCP 80 and 443 forwards present | Done |
-| 9 | External client opens `http://203.0.113.1` | Not tested: link to ISP cloud is down | Pending |
-| 10 | `show ip route` on Dev-Router and Shared-Router | `R` and `O` routes, plus `O E2` on Shared-Router | Done |
-| 11 | Syslog server receives router logs | Timestamped entries from three routers | Done |
-| 12 | Primary link shut down (`Shared-Router Serial0/0/1`) | Path changes from 3 hops to 4 hops via BA-Router, ping succeeds, restored afterwards | Done |
-| 13 | `show ip ospf neighbor` on Shared-Router | Neighbors `1.1.1.1` and `2.2.2.2` in state `FULL` | Done |
+|  | Test | Result | 
+| :--- | :--- | :--- |
+| 1 | Dev PCs get addresses by DHCP | Dev-PC1 received `192.168.1.11`, gateway `192.168.1.1` | 
+| 2 | BA PCs get addresses by DHCP | BA-PC1 received `192.168.2.12`, gateway `192.168.2.1` | 
+| 3 | `nslookup staging.brightsoft.local` from Dev-PC1 | Resolves to `192.168.3.10` | 
+| 4 | TE-PC1 pings UI-PC1 | Blocked by `VLAN-ISOLATION` | 
+| 5 | TE-PC1 pings the file server (`192.168.30.11`) | Replies | 
+| 6 | BA-PC1 opens `http://192.168.3.10` | Times out (blocked by `STAGING-POLICY`) | 
+| 7 | Dev-PC1 opens `http://192.168.3.10` | Staging page loads | 
+| 8 | `show ip nat translations` | TCP 80 and 443 forwards present | 
+| 9 | External client opens `http://203.0.113.1` | Not tested: link to ISP cloud is down | 
+| 10 | `show ip route` on Dev-Router and Shared-Router | `R` and `O` routes, plus `O E2` on Shared-Router | 
+| 11 | Syslog server receives router logs | Timestamped entries from three routers | 
+| 12 | Primary link shut down (`Shared-Router Serial0/0/1`) | Path changes from 3 hops to 4 hops via BA-Router, ping succeeds, restored afterwards | 
+| 13 | `show ip ospf neighbor` on Shared-Router | Neighbors `1.1.1.1` and `2.2.2.2` in state `FULL` | 
 
 ### Known Limitations
 - **No external client test:** Port forwarding is configured, but the link to the ISP cloud is down.
