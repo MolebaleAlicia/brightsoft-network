@@ -124,7 +124,7 @@ service timestamps log datetime msec
 
 ## Verification Checklist, Limitations & Skills Demonstrated
 
-| # | Test | Result | Status |
+|  | Test | Result | Status |
 | :--- | :--- | :--- | :--- |
 | 1 | Dev PCs get addresses by DHCP | Dev-PC1 received `192.168.1.11`, gateway `192.168.1.1` | Done |
 | 2 | BA PCs get addresses by DHCP | BA-PC1 received `192.168.2.12`, gateway `192.168.2.1` | Done |
