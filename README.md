@@ -8,28 +8,28 @@ A three-floor corporate network with a central server room, built and verified i
 
 Floor 1 and the Central Room run RIPv2. Floor 2 and Floor 3 run OSPF Area 0 on `Shared-Router`. `Dev-Router` is the mutual redistribution point, and the dashed `Dev-Router` to `BA-Router` link is the backup path.
 
-![Network Topology](Images/topology) 
+![Network Topology](Images/topology.png) 
 ## Proof & Verification
 
 ### Route Redistribution
 `Dev-Router` runs both RIP and OSPF, holding `R` and `O` routes side by side, while `Shared-Router` receives RIP networks as `O E2` routes (`192.168.0.0/24`, `192.168.1.0/24`, and `192.168.2.0/24`).
 
-![Route Redistribution](Images/routing-table)
+![Route Redistribution](Images/routing-table.png)
 
 ### ACL Verification
 `TE-PC1` (VLAN 10, `192.168.10.10`) cannot reach `UI-PC1` (VLAN 20, `192.168.20.10`) due to `VLAN-ISOLATION`, but can reach the shared file server (`192.168.30.11`).
 
-![ACL Ping Test](Images/acl-ping-test)
+![ACL Ping Test](Images/acl-ping-test.png)
 
 ### NAT & Port Forwarding
 Static port forwarding on `Shared-Router` maps `203.0.113.1:80` and `203.0.113.1:443` to `192.168.3.10`.
 
-![NAT Translations](Images/nat-translations)
+![NAT Translations](Images/nat-translations.png)
 
 ### Centralised Syslog
 Timestamped link and OSPF neighbor messages collected from `Dev-Router`, `BA-Router`, and `Shared-Router`.
 
-![Syslog Server](Images/syslog-server)
+![Syslog Server](Images/syslog-server.png)
 
 ## Network Design & Addressing Plan
 
