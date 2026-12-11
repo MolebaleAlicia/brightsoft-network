@@ -120,6 +120,7 @@ interface Serial0/2/0
  ! Centralised logging (all routers)
 logging host 192.168.0.15
 service timestamps log datetime msec
+```
 
 ## Verification Checklist, Limitations & Skills Demonstrated
 
@@ -168,6 +169,7 @@ brightsoft-network/
     ├── Dev-Router.txt
     ├── BA-Router.txt
     └── Shared-Router.txt
+```
 
 # How to Run It
 1 - Install Cisco Packet Tracer (built and tested with version 9.0.0.0810).
